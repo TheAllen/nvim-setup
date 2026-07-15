@@ -1,0 +1,27 @@
+# --- Secrets / local overrides (never commit) ---
+.env
+.env.*
+*.local
+lua/config/local.lua
+secrets.lua
+
+# --- OS junk ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- Editor / Neovim runtime state ---
+*.swp
+*.swo
+*~
+*.shada
+*.shada.tmp.*
+tags
+# Plugin install state lives in ~/.local/share/nvim, not here, but ignore
+# these in case someone symlinks or copies the config in place.
+plugin/packer_compiled.lua
+lazy/
