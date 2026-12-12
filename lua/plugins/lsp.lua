@@ -38,7 +38,7 @@ return {
           end
           map("n", "gd", vim.lsp.buf.definition,     "Go to definition")
           map("n", "gD", vim.lsp.buf.declaration,    "Go to declaration")
-          map("n", "gr", vim.lsp.buf.references,     "References")
+          map("n", "gr", function() require("telescope.builtin").lsp_references() end, "References (Telescope)")
           map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
           map("n", "K",  vim.lsp.buf.hover,          "Hover docs")
           map("n", "<leader>rn", vim.lsp.buf.rename,        "Rename symbol")
