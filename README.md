@@ -81,7 +81,7 @@ nvim-setup/
 Install via Homebrew (most are needed by Telescope, Treesitter, and conform):
 
 ```sh
-brew install neovim ripgrep fd git
+brew install neovim ripgrep fd git tree-sitter-cli
 # Optional but recommended: a Nerd Font for nvim-tree / lualine icons
 brew install --cask font-jetbrains-mono-nerd-font
 # Set your terminal to use "JetBrainsMono Nerd Font"
@@ -153,8 +153,9 @@ Restart `nvim` after the initial install finishes.
   `mason-lspconfig` spec and to the `vim.lsp.enable({ ... })` list in
   `lua/plugins/lsp.lua`; add per-server settings with `vim.lsp.config(<name>, {...})`.
 - **Add a formatter**: append to `formatters_by_ft` in `lua/plugins/conform.lua`.
-- **Add a Treesitter parser**: append to `ensure_installed` in
-  `lua/plugins/treesitter.lua`.
+- **Add a Treesitter parser**: append to the `parsers` list in
+  `lua/plugins/treesitter.lua` (other languages are installed on demand when
+  you open a file of that type).
 - **Add/change keymaps**: `lua/config/keymaps.lua` for global maps, or the
   `keys = { ... }` block inside each plugin spec for plugin-specific ones.
 
@@ -179,9 +180,6 @@ Known gaps and things worth improving next:
   would let Mason manage them alongside the LSP servers.
 - **Path assumptions.** Docs assume you cloned the repo to `~/Projects/nvim-setup`;
   adjust the symlink source if you keep it elsewhere.
-- **Treesitter pinned to `master`.** The config stays on the legacy branch because
-  the new `main` branch drops `require("nvim-treesitter.configs")`. Migrating to the
-  new setup API is pending.
 - **No linting layer** beyond LSP diagnostics — consider
   [`nvim-lint`](https://github.com/mfussenegger/nvim-lint) for tools without a
   language server.
