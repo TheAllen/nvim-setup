@@ -109,8 +109,9 @@ Inside a Telescope picker:
 
 ## Treesitter
 
-- `<Ctrl-Space>` in normal/visual — incremental selection expand.
-- `<BS>` — incremental selection shrink.
+- `<Ctrl-Space>` in normal/visual — expand selection to parent node (built-in `an`).
+- `<BS>` in visual — shrink selection to child node (built-in `in`).
+- `:TSUpdate` — update parsers; `:TSInstall <lang>` — add one.
 
 ## Plugin management (`lazy.nvim`)
 
